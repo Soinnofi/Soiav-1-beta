@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Soiav 1 (Saveti UI) build 1711</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saveti OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран первоначальной настройки -->
+    <div id="setupWizard" class="setup-wizard active">
+        <div class="setup-container">
+            <div class="setup-header">
+                <h1>Добро пожаловать в Saveti</h1>
+                <p>Давайте настроим вашу новую операционную систему</p>
+            </div>
+            
+            <div class="setup-step active" id="step1">
+                <h2>Выбор темы</h2>
+                <div class="theme-selector">
+                    <div class="theme-option" data-theme="light">
+                        <div class="theme-preview light-theme"></div>
+                        <span>Светлая</span>
+                    </div>
+                    <div class="theme-option" data-theme="dark">
+                        <div class="theme-preview dark-theme"></div>
+                        <span>Темная</span>
+                    </div>
+                </div>
+                <button class="setup-btn" onclick="nextStep(2)">Продолжить</button>
+            </div>
+
+            <div class="setup-step" id="step2">
+                <h2>Выбор обоев</h2>
+                <div class="wallpaper-grid">
+                    <div class="wallpaper-option" style="background-image: url('https://images.unsplash.com/photo-1505506874110-6a7a69069a08?w=400')" data-wallpaper="1"></div>
+                    <div class="wallpaper-option" style="background-image: url('https://images.unsplash.com/photo-1502691876148-a84978e59af8?w=400')" data-wallpaper="2"></div>
+                    <div class="wallpaper-option" style="background-image: url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400')" data-wallpaper="3"></div>
+                    <div class="wallpaper-option" style="background-image: url('https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=400')" data-wallpaper="4"></div>
+                </div>
+                <div class="setup-buttons">
+                    <button class="setup-btn secondary" onclick="prevStep(1)">Назад</button>
+                    <button class="setup-btn" onclick="nextStep(3)">Продолжить</button>
+                </div>
+            </div>
+
+            <div class="setup-step" id="step3">
+                <h2>Персонализация</h2>
+                <div class="personalization-form">
+                    <label for="userName">Ваше имя:</label>
+                    <input type="text" id="userName" placeholder="Введите ваше имя">
+                </div>
+                <div class="setup-buttons">
+                    <button class="setup-btn secondary" onclick="prevStep(2)">Назад</button>
+                    <button class="setup-btn" onclick="completeSetup()">Завершить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной интерфейс -->
+    <div class="desktop">
+        <!-- Панель задач -->
+        <div class="taskbar">
+            <div class="start-btn" onclick="toggleStart()">
+                <div class="start-icon">S</div>
+            </div>
+            <div class="taskbar-apps">
+                <div class="taskbar-app" onclick="openApp('snake')">
+                    <div class="app-icon">🐍</div>
+                </div>
+                <div class="taskbar-app" onclick="openApp('tetris')">
+                    <div class="app-icon">🧊</div>
+                </div>
+                <div class="taskbar-app" onclick="openApp('memory')">
+                    <div class="app-icon">🎴</div>
+                </div>
+            </div>
+            <div class="system-tray">
+                <div class="account-btn" onclick="toggleAccountMenu()">
+                    <div class="user-avatar-small" id="taskbarUserAvatar">U</div>
+                </div>
+                <div class="time" id="time">12:00</div>
+            </div>
+        </div>
+
+        <!-- Меню аккаунта -->
+        <div class="account-menu" id="accountMenu">
+            <div class="account-header">
+                <div class="user-avatar" id="menuUserAvatar">U</div>
+                <div class="user-info">
+                    <div class="user-name" id="menuUserName">Пользователь</div>
+                    <div class="user-email">user@saveti.os</div>
+                </div>
+            </div>
+            <div class="account-actions">
+                <div class="account-action" onclick="openSettings()">
+                    <div class="action-icon">👤</div>
+                    <div class="action-text">Настройки аккаунта</div>
+                </div>
+                <div class="account-action" onclick="shutdown()">
+                    <div class="action-icon">⏻</div>
+                    <div class="action-text">Выключить</div>
+                </div>
+                <div class="account-action" onclick="restart()">
+                    <div class="action-icon">🔄</div>
+                    <div class="action-text">Перезагрузить</div>
+                </div>
+                <div class="account-action" onclick="sleep()">
+                    <div class="action-icon">🌙</div>
+                    <div class="action-text">Сон</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Боковое меню Windows 8 стиль -->
+        <div class="side-menu" id="sideMenu">
+            <div class="side-menu-header">
+                <h3>Меню</h3>
+            </div>
+            <div class="side-menu-content">
+                <!-- Поиск в боковом меню -->
+                <div class="search-container">
+                    <div class="search-icon">🔍</div>
+                    <input type="text" id="sideSearch" placeholder="Поиск..." oninput="searchApps(this.value)">
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-title">Навигация</div>
+                    <div class="side-menu-item" onclick="toggleStart()">
+                        <div class="menu-icon">🏠</div>
+                        <div class="menu-text">Пуск</div>
+                    </div>
+                    <div class="side-menu-item" onclick="toggleNotificationCenter()">
+                        <div class="menu-icon">🔔</div>
+                        <div class="menu-text">Уведомления</div>
+                        <div class="menu-badge">3</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-title">Система</div>
+                    <div class="side-menu-item" onclick="openSettings()">
+                        <div class="menu-icon">⚙️</div>
+                        <div class="menu-text">Настройки</div>
+                    </div>
+                    <div class="side-menu-item" onclick="openApp('snake')">
+                        <div class="menu-icon">🐍</div>
+                        <div class="menu-text">Змейка</div>
+                    </div>
+                    <div class="side-menu-item" onclick="openApp('tetris')">
+                        <div class="menu-icon">🧊</div>
+                        <div class="menu-text">Тетрис</div>
+                    </div>
+                    <div class="side-menu-item" onclick="openApp('memory')">
+                        <div class="menu-icon">🎴</div>
+                        <div class="menu-text">Память</div>
+                    </div>
+                </div>
+
+                <div class="menu-section">
+                    <div class="section-title">Быстрый доступ</div>
+                    <div class="side-menu-item" onclick="shutdown()">
+                        <div class="menu-icon">⏻</div>
+                        <div class="menu-text">Выключить</div>
+                    </div>
+                    <div class="side-menu-item" onclick="restart()">
+                        <div class="menu-icon">🔄</div>
+                        <div class="menu-text">Перезагрузка</div>
+                    </div>
+                    <div class="side-menu-item" onclick="sleep()">
+                        <div class="menu-icon">🌙</div>
+                        <div class="menu-text">Сон</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Центр уведомлений -->
+        <div class="notification-center" id="notificationCenter">
+            <div class="nc-header">
+                <h3>Уведомления</h3>
+                <button class="nc-close" onclick="toggleNotificationCenter()">×</button>
+            </div>
+            
+            <div class="quick-actions">
+                <div class="quick-action" onclick="toggleWifi()">
+                    <div class="qa-icon">📶</div>
+                    <div class="qa-text">Wi-Fi</div>
+                    <div class="qa-status" id="wifiStatus">Вкл</div>
+                </div>
+                <div class="quick-action" onclick="toggleBluetooth()">
+                    <div class="qa-icon">🔵</div>
+                    <div class="qa-text">Bluetooth</div>
+                    <div class="qa-status" id="bluetoothStatus">Выкл</div>
+                </div>
+                <div class="quick-action">
+                    <div class="qa-icon">🔆</div>
+                    <div class="qa-text">Яркость</div>
+                    <div class="qa-status">80%</div>
+                </div>
+                <div class="quick-action">
+                    <div class="qa-icon">🔊</div>
+                    <div class="qa-text">Звук</div>
+                    <div class="qa-status">65%</div>
+                </div>
+            </div>
+
+            <div class="notifications-list">
+                <div class="notification">
+                    <div class="notification-icon">📧</div>
+                    <div class="notification-content">
+                        <div class="notification-title">Новое письмо</div>
+                        <div class="notification-text">От: support@saveti.os</div>
+                    </div>
+                </div>
+                <div class="notification">
+                    <div class="notification-icon">🔄</div>
+                    <div class="notification-content">
+                        <div class="notification-title">Обновление системы</div>
+                        <div class="notification-text">Доступно обновление v1.1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Полноэкранное меню Пуск Windows 8 стиль -->
+        <div class="start-menu fullscreen" id="startMenu">
+            <div class="start-background"></div>
+            <div class="start-content">
+                <div class="tiles-grid" id="tilesGrid">
+                    <div class="live-tile app-tile large" onclick="openApp('snake')">
+                        <div class="tile-content">
+                            <div class="tile-icon large">🐍</div>
+                            <div class="tile-title">Змейка</div>
+                            <div class="tile-badge" id="snakeHighScore">Рекорд: 0</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile large" onclick="openApp('tetris')">
+                        <div class="tile-content">
+                            <div class="tile-icon large">🧊</div>
+                            <div class="tile-title">Тетрис</div>
+                            <div class="tile-badge" id="tetrisHighScore">Рекорд: 0</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile" onclick="openApp('memory')">
+                        <div class="tile-content">
+                            <div class="tile-icon">🎴</div>
+                            <div class="tile-title">Память</div>
+                            <div class="tile-badge" id="memoryBestAttempt">Лучше: 0</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile">
+                        <div class="tile-content">
+                            <div class="tile-icon">📧</div>
+                            <div class="tile-title">Почта</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile">
+                        <div class="tile-content">
+                            <div class="tile-icon">🌐</div>
+                            <div class="tile-title">Браузер</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile">
+                        <div class="tile-content">
+                            <div class="tile-icon">📁</div>
+                            <div class="tile-title">Файлы</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile">
+                        <div class="tile-content">
+                            <div class="tile-icon">🎵</div>
+                            <div class="tile-title">Музыка</div>
+                        </div>
+                    </div>
+
+                    <div class="live-tile app-tile">
+                        <div class="tile-content">
+                            <div class="tile-icon">🖼️</div>
+                            <div class="tile-title">Фото</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Окно настроек -->
+        <div class="window" id="settingsWindow">
+            <div class="window-header" onmousedown="startDrag(event, 'settingsWindow')">
+                <span>Настройки системы</span>
+                <div class="window-controls">
+                    <button class="window-control minimize">−</button>
+                    <button class="window-control maximize">□</button>
+                    <button class="window-control close" onclick="closeApp('settings')">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="settings-section">
+                    <h3>Система</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-title">Выключение</div>
+                            <div class="setting-desc">Полное отключение системы</div>
+                        </div>
+                        <button class="setting-btn" onclick="shutdown()">Выключить</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-title">Перезагрузка</div>
+                            <div class="setting-desc">Перезапуск системы</div>
+                        </div>
+                        <button class="setting-btn" onclick="restart()">Перезагрузить</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-title">Режим сна</div>
+                            <div class="setting-desc">Энергосберегающий режим</div>
+                        </div>
+                        <button class="setting-btn" onclick="sleep()">В сон</button>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Экран</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-title">Разрешение</div>
+                            <div class="setting-desc">Текущее: <span id="currentResolution">1920x1080</span></div>
+                        </div>
+                        <select class="resolution-select" onchange="changeResolution(this.value)">
+                            <option value="auto">Авто</option>
+                            <option value="1920x1080">1920x1080</option>
+                            <option value="1366x768">1366x768</option>
+                            <option value="1280x720">1280x720</option>
+                            <option value="1024x768">1024x768</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Окна игр -->
+        <div class="window" id="snakeWindow">
+            <div class="window-header" onmousedown="startDrag(event, 'snakeWindow')">
+                <span>Змейка</span>
+                <div class="window-controls">
+                    <button class="window-control minimize">−</button>
+                    <button class="window-control maximize">□</button>
+                    <button class="window-control close" onclick="closeApp('snake')">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <canvas id="snakeGame" width="400" height="400"></canvas>
+                <div class="game-controls">
+                    <button onclick="resetSnake()">Новая игра</button>
+                    <div>Счет: <span id="snakeScore">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="window" id="tetrisWindow">
+            <div class="window-header" onmousedown="startDrag(event, 'tetrisWindow')">
+                <span>Тетрис</span>
+                <div class="window-controls">
+                    <button class="window-control minimize">−</button>
+                    <button class="window-control maximize">□</button>
+                    <button class="window-control close" onclick="closeApp('tetris')">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <canvas id="tetrisGame" width="300" height="600"></canvas>
+                <div class="game-info">
+                    <div>Счет: <span id="tetrisScore">0</span></div>
+                    <div>Уровень: <span id="tetrisLevel">1</span></div>
+                    <button onclick="resetTetris()">Новая игра</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="window" id="memoryWindow">
+            <div class="window-header" onmousedown="startDrag(event, 'memoryWindow')">
+                <span>Игра на память</span>
+                <div class="window-controls">
+                    <button class="window-control minimize">−</button>
+                    <button class="window-control maximize">□</button>
+                    <button class="window-control close" onclick="closeApp('memory')">×</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <div class="memory-grid" id="memoryGrid"></div>
+                <div class="game-controls">
+                    <div>Попытки: <span id="memoryAttempts">0</span></div>
+                    <button onclick="resetMemory()">Новая игра</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
